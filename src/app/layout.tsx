@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { CartProvider } from '@/context/CartContext';
 
 export const metadata: Metadata = {
   title: 'Whatbytes Store',
@@ -12,7 +13,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <div className="flex min-h-screen flex-col">{children}</div>
+        <CartProvider>
+          <div className="flex min-h-screen flex-col">{children}</div>
+        </CartProvider>
       </body>
     </html>
   );
