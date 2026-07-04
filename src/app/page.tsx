@@ -1,6 +1,7 @@
 import FilterSidebar from '@/components/filters/FilterSidebar';
+import ProductGrid from '@/components/product/ProductGrid';
 import { products, PRICE_MIN, PRICE_MAX } from '@/data/products';
-import { filterProducts, formatPrice, parsePriceRange } from '@/lib/utils';
+import { filterProducts, parsePriceRange } from '@/lib/utils';
 
 interface HomeProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -33,20 +34,13 @@ export default async function Home({ searchParams }: HomeProps) {
         <FilterSidebar category={category} maxPrice={maxPrice} search={search} />
 
         <section className="flex-1">
-          <h1 className="mb-4 text-2xl font-bold text-gray-900">
-            Product Listing
-          </h1>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((product) => (
-              <div
-                key={product.id}
-                className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
-              >
-                <h2 className="font-semibold text-gray-900">{product.name}</h2>
-                <p className="text-gray-700">{formatPrice(product.price)}</p>
-              </div>
-            ))}
+          <div className="mb-4 flex items-baseline justify-between">
+            <h1 className="text-2xl font-bold text-gray-900">Product Listing</h1>
+            <span className="text-sm text-gray-500">
+              {filtered.length} product{filtered.length === 1 ? '' : 's'}
+            </span>
           </div>
+          <ProductGrid products={filtered} />
         </section>
       </div>
     </div>
