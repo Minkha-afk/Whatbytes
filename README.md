@@ -4,7 +4,7 @@ A responsive e‑commerce product listing application built with **Next.js 15 (A
 
 ## 🔗 Live Demo
 
-> **Live URL:** _add your Vercel deployment URL here after deploying_ &nbsp;→&nbsp; `https://<your-project>.vercel.app`
+> **Live URL:** `https://whatbytes-ecru-nine.vercel.app/`
 
 ## ✨ Features
 
@@ -94,20 +94,6 @@ Filters are encoded in the query string so views are shareable and bookmarkable:
 
 Example: `/?category=electronics&price=0-500&search=camera`
 
-## ☁️ Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repo.
-3. Vercel auto‑detects Next.js — no extra configuration is required.
-4. Click **Deploy**, then paste the resulting URL into the **Live Demo** section above.
-
-Alternatively, with the Vercel CLI:
-
-```bash
-npm i -g vercel
-vercel        # preview deployment
-vercel --prod # production deployment
-```
 
 ## 📝 Notes
 
