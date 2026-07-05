@@ -41,7 +41,7 @@ A responsive e‑commerce product listing application built with **Next.js 15 (A
 | Styling            | Tailwind CSS                    |
 | Icons              | lucide-react                    |
 | State              | React Context + localStorage    |
-| Images             | `next/image` (remote, Unsplash) |
+| Images             | `next/image` (local `public/`)  |
 | Deployment         | Vercel                          |
 
 ## 📁 Project Structure
@@ -111,5 +111,5 @@ vercel --prod # production deployment
 
 ## 📝 Notes
 
-- Product imagery is served from Unsplash via `next/image`; the allowed host is configured in `next.config.mjs`.
+- Product imagery is bundled locally in `public/products/` and served through `next/image`, so the app has no external image dependencies.
 - No backend/database is required — the catalogue is static and the cart lives entirely on the client.

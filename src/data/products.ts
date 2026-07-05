@@ -16,8 +16,7 @@ export const products: Product[] = [
     brand: 'Strider',
     rating: 4.5,
     reviews: 128,
-    image:
-      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+    image: '/products/running-shoes.jpg',
     description:
       'Lightweight running shoes engineered for everyday comfort. A breathable knit upper and responsive foam midsole keep you moving mile after mile.',
   },
@@ -29,8 +28,7 @@ export const products: Product[] = [
     brand: 'AudioMax',
     rating: 4.7,
     reviews: 342,
-    image:
-      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+    image: '/products/wireless-headphones.jpg',
     description:
       'Over-ear wireless headphones with active noise cancellation and up to 30 hours of battery life. Crisp highs, deep bass and a comfortable fit.',
   },
@@ -42,8 +40,7 @@ export const products: Product[] = [
     brand: 'Trekker',
     rating: 4.3,
     reviews: 87,
-    image:
-      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80',
+    image: '/products/backpack.jpg',
     description:
       'A durable everyday backpack with a padded laptop sleeve, water-resistant fabric and plenty of organised storage for work or travel.',
   },
@@ -55,8 +52,7 @@ export const products: Product[] = [
     brand: 'PulseTech',
     rating: 4.6,
     reviews: 205,
-    image:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',
+    image: '/products/smartwatch.jpg',
     description:
       'Track your workouts, heart rate and sleep with a bright always-on display. Water resistant and packed with smart notifications on your wrist.',
   },
@@ -68,8 +64,7 @@ export const products: Product[] = [
     brand: 'SunVeil',
     rating: 4.2,
     reviews: 64,
-    image:
-      'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80',
+    image: '/products/sunglasses.jpg',
     description:
       'Polarised sunglasses with 100% UV protection and a timeless design. Lightweight acetate frames that feel great all day long.',
   },
@@ -81,8 +76,7 @@ export const products: Product[] = [
     brand: 'OptiShot',
     rating: 4.8,
     reviews: 156,
-    image:
-      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80',
+    image: '/products/digital-camera.jpg',
     description:
       'Capture stunning photos and 4K video with a compact mirrorless camera. Fast autofocus, interchangeable lenses and pro-grade image quality.',
   },
@@ -94,8 +88,7 @@ export const products: Product[] = [
     brand: 'Everwear',
     rating: 4.1,
     reviews: 98,
-    image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+    image: '/products/t-shirt.jpg',
     description:
       'A soft, breathable 100% organic cotton t-shirt with a relaxed fit. An essential staple that pairs with everything in your wardrobe.',
   },
@@ -108,10 +101,9 @@ export const products: Product[] = [
     rating: 4.5,
     reviews: 512,
     featured: true,
-    image:
-      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80',
+    image: '/products/smartphone.jpg',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. A stunning edge-to-edge display, all-day battery and a pro camera system in a sleek glass body.',
+      'Experience next-level performance with a stunning edge-to-edge display, all-day battery life and a pro-grade triple camera system, all wrapped in a sleek and durable glass body.',
   },
 ];
 
