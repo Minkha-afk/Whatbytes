@@ -111,6 +111,7 @@ export default function CartPage() {
                 <div className="mt-auto flex items-center justify-between pt-3">
                   <QuantitySelector
                     value={item.quantity}
+                    min={0}
                     onChange={(q) => updateQuantity(item.id, q)}
                   />
                   <span className="font-bold text-gray-900">

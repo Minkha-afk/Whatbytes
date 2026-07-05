@@ -7,25 +7,41 @@ import type { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/lib/utils';
 import StarRating from '@/components/ui/StarRating';
+import QuantitySelector from '@/components/ui/QuantitySelector';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
+  const { addToCart, items, updateQuantity } = useCart();
   const href = `/product/${product.id}`;
 
-  const addButton = (
-    <button
-      type="button"
-      onClick={() => addToCart(product)}
-      className="inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-    >
-      <ShoppingCart className="h-4 w-4" />
-      Add to Cart
-    </button>
-  );
+  const quantity = items.find((i) => i.id === product.id)?.quantity ?? 0;
+
+  // Once the product is in the cart, swap the "Add to Cart" button for a
+  // quantity stepper so the count is visible and can be adjusted in place.
+  // Decreasing below 1 removes the item (handled by updateQuantity).
+  const cartControl =
+    quantity > 0 ? (
+      <div className="flex items-center gap-2">
+        <QuantitySelector
+          value={quantity}
+          min={0}
+          onChange={(q) => updateQuantity(product.id, q)}
+        />
+        <span className="text-sm text-gray-500">in cart</span>
+      </div>
+    ) : (
+      <button
+        type="button"
+        onClick={() => addToCart(product)}
+        className="inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+      >
+        <ShoppingCart className="h-4 w-4" />
+        Add to Cart
+      </button>
+    );
 
   // Featured card: a wide horizontal layout that spans two columns on desktop.
   if (product.featured) {
@@ -67,7 +83,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <span className="font-semibold text-gray-700">Category:</span>{' '}
             {product.category}
           </p>
-          <div className="mt-4 flex justify-end">{addButton}</div>
+          <div className="mt-4 flex justify-end">{cartControl}</div>
         </div>
       </article>
     );
@@ -97,7 +113,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <p className="mt-1 mb-3 text-lg font-bold text-gray-900">
         {formatPrice(product.price)}
       </p>
-      <div className="mt-auto">{addButton}</div>
+      <div className="mt-auto">{cartControl}</div>
     </article>
   );
 }
