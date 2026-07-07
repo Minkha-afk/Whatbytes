@@ -41,6 +41,7 @@ A responsive e‑commerce product listing application built with **Next.js 15 (A
 | Styling            | Tailwind CSS                    |
 | Icons              | lucide-react                    |
 | State              | React Context + localStorage    |
+| Analytics          | Vercel Analytics                |
 | Images             | `next/image` (local `public/`)  |
 | Deployment         | Vercel                          |
 
@@ -99,3 +100,4 @@ Example: `/?category=electronics&price=0-500&search=camera`
 
 - Product imagery is bundled locally in `public/products/` and served through `next/image`, so the app has no external image dependencies.
 - No backend/database is required — the catalogue is static and the cart lives entirely on the client.
+- Page traffic is tracked with [Vercel Analytics](https://vercel.com/docs/analytics) via the `<Analytics />` component in the root layout. It only collects data once deployed on Vercel (enable **Analytics** in the project's Vercel dashboard) and is a no-op locally.
